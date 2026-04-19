@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заказ оформлен — theclockspot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page-layout">
+      <header class="site-header">
+        <div class="wrap site-header__inner">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"></span>
+            theclockspot
+          </a>
+          <nav class="nav" aria-label="Основное меню">
+            <a href="about.html">О нас</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="catalog.html#sale">Акции</a>
+          </nav>
+          <div class="header-actions">
+            <a class="btn-phone" href="tel:+79967529028">+7 (996) 752-90-28</a>
+            <a class="cart-link" href="cart.html" aria-label="Корзина">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M6 7h15l-1.5 9h-13L6 7zm0 0L5 3H2M9 20a1 1 0 102 0 1 1 0 00-2 0zm8 0a1 1 0 102 0 1 1 0 00-2 0z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="cart-link__badge" data-cart-badge></span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="wrap" style="padding: clamp(48px, 12vw, 120px) 24px">
+          <div class="panel" style="max-width: 520px; margin: 0 auto; text-align: center">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h1 style="margin: 0 0 12px; font-size: 1.5rem; letter-spacing: -0.02em">Спасибо за заказ</h1>
+            <p style="margin: 0 0 8px; color: var(--muted)">
+              Платёж прошёл успешно. Заказ <strong id="order-ref" style="color: var(--text)"></strong> принят к
+              обработке.
+            </p>
+            <p style="margin: 0 0 24px; color: var(--muted); font-size: 0.9rem">
+              Подтверждение и электронный чек отправлены на адрес, указанный при оформлении.
+            </p>
+            <a class="btn" href="catalog.html">В каталог</a>
+            <a class="btn btn--ghost" href="index.html" style="margin-left: 12px">На главную</a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap">© <span id="y"></span> theclockspot</div>
+      </footer>
+    </div>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+      (function () {
+        var ref = document.getElementById("order-ref");
+        if (ref) {
+          var s = "TC-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+          ref.textContent = "#" + s;
+        }
+      })();
+    </script>
+  </body>
+</html>

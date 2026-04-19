@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Корзина — theclockspot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page-layout">
+      <header class="site-header">
+        <div class="wrap site-header__inner">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"></span>
+            theclockspot
+          </a>
+          <nav class="nav" aria-label="Основное меню">
+            <a href="about.html">О нас</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="catalog.html#sale">Акции</a>
+          </nav>
+          <div class="header-actions">
+            <a class="btn-phone" href="tel:+79967529028">+7 (996) 752-90-28</a>
+            <a class="cart-link" href="cart.html" aria-label="Корзина">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M6 7h15l-1.5 9h-13L6 7zm0 0L5 3H2M9 20a1 1 0 102 0 1 1 0 00-2 0zm8 0a1 1 0 102 0 1 1 0 00-2 0z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="cart-link__badge" data-cart-badge></span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="page-hero">
+          <div class="wrap">
+            <h1>Корзина</h1>
+            <p>Проверьте выбранные модели перед оформлением заказа.</p>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <div class="empty-state" data-cart-empty hidden>
+            <p>В корзине пока пусто.</p>
+            <p><a href="catalog.html">Перейти в каталог</a></p>
+          </div>
+
+          <div data-cart-main>
+            <div class="cart-layout">
+              <div class="panel" style="padding: 0 28px">
+                <div data-cart-rows></div>
+              </div>
+              <aside class="panel">
+                <h2 style="font-size: 0.85rem">Итого</h2>
+                <div class="order-line">
+                  <span>Товары</span>
+                  <span data-cart-subtotal>0 ₽</span>
+                </div>
+                <div class="order-line">
+                  <span>Доставка</span>
+                  <span>Уточняется</span>
+                </div>
+                <div class="order-total">
+                  <span>К оплате</span>
+                  <span data-cart-total>0 ₽</span>
+                </div>
+                <a class="btn btn--block" href="checkout.html" style="margin-top: 20px">Оформить заказ</a>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap">© <span id="y"></span> theclockspot</div>
+      </footer>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/cart-page.js"></script>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

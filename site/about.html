@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>О нас — theclockspot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page-layout">
+      <header class="site-header">
+        <div class="wrap site-header__inner">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"></span>
+            theclockspot
+          </a>
+          <nav class="nav" aria-label="Основное меню">
+            <a href="about.html" aria-current="page">О нас</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="catalog.html#sale">Акции</a>
+          </nav>
+          <div class="header-actions">
+            <a class="btn-phone" href="tel:+79967529028">+7 (996) 752-90-28</a>
+            <a class="cart-link" href="cart.html" aria-label="Корзина">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M6 7h15l-1.5 9h-13L6 7zm0 0L5 3H2M9 20a1 1 0 102 0 1 1 0 00-2 0zm8 0a1 1 0 102 0 1 1 0 00-2 0z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="cart-link__badge" data-cart-badge></span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="page-hero">
+          <div class="wrap">
+            <h1>О theclockspot</h1>
+            <p>Мы предлагаем настольные цифровые часы, которые хорошо смотрятся в жилом и рабочем пространстве.</p>
+          </div>
+        </div>
+        <section style="padding: 0 0 80px">
+          <div class="wrap">
+            <div class="panel" style="max-width: 720px">
+              <p style="margin: 0 0 16px; color: var(--muted)">
+                Коллекция LogicClock — это минималистичная цифровая индикация, аккуратный корпус и понятное время
+                в формате часы:минуты:секунды. Мы делаем ставку на спокойный силуэт и свет, который не перебивает
+                интерьер, а дополняет его.
+              </p>
+              <p style="margin: 0; color: var(--muted)">
+                Регистрация не обязательна: добавьте понравившуюся модель в корзину, оформите доставку и оплату
+                банковской картой на отдельной странице.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap">© <span id="y"></span> theclockspot</div>
+      </footer>
+    </div>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

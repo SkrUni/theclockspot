@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+.AppleDouble
+.LSOverride
+
+# курсовая PDF не в репозитории сайта
+Курсовая.pdf

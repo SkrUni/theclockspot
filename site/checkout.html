@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Оформление — theclockspot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page-layout">
+      <header class="site-header">
+        <div class="wrap site-header__inner">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"></span>
+            theclockspot
+          </a>
+          <nav class="nav" aria-label="Основное меню">
+            <a href="about.html">О нас</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="catalog.html#sale">Акции</a>
+          </nav>
+          <div class="header-actions">
+            <a class="btn-phone" href="tel:+79967529028">+7 (996) 752-90-28</a>
+            <a class="cart-link" href="cart.html" aria-label="Корзина">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M6 7h15l-1.5 9h-13L6 7zm0 0L5 3H2M9 20a1 1 0 102 0 1 1 0 00-2 0zm8 0a1 1 0 102 0 1 1 0 00-2 0z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="cart-link__badge" data-cart-badge></span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="page-hero">
+          <div class="wrap">
+            <h1>Доставка и контакты</h1>
+            <p>Укажите данные для доставки — далее вы перейдёте к оплате заказа банковской картой.</p>
+          </div>
+        </div>
+
+        <div class="wrap" style="padding-bottom: 80px">
+          <div class="empty-state" data-checkout-empty hidden>
+            <p>Корзина пуста — нечего оформлять.</p>
+            <p><a href="catalog.html">В каталог</a></p>
+          </div>
+
+          <div data-checkout-wrap>
+            <div class="cart-layout" style="grid-template-columns: 1fr minmax(280px, 360px)">
+              <form class="panel" data-checkout-form>
+                <h2 style="letter-spacing: 0.04em">Получатель</h2>
+                <div class="form-grid">
+                  <label>
+                    <span>ФИО</span>
+                    <input name="name" type="text" autocomplete="name" required placeholder="Иванова Ксения Сергеевна" />
+                  </label>
+                  <div class="split-2">
+                    <label>
+                      <span>Телефон</span>
+                      <input name="phone" type="tel" autocomplete="tel" required placeholder="+7 (900) 000-00-00" />
+                    </label>
+                    <label>
+                      <span>E-mail</span>
+                      <input name="email" type="email" autocomplete="email" required placeholder="mail@example.com" />
+                    </label>
+                  </div>
+                  <label>
+                    <span>Город</span>
+                    <input name="city" type="text" autocomplete="address-level2" required placeholder="Санкт-Петербург" />
+                  </label>
+                  <label>
+                    <span>Адрес</span>
+                    <input name="address" type="text" autocomplete="street-address" required placeholder="Улица, дом, квартира" />
+                  </label>
+                  <label>
+                    <span>Комментарий к заказу</span>
+                    <textarea name="comment" placeholder="Время звонка курьера, подъезд…"></textarea>
+                  </label>
+                  <button type="submit" class="btn btn--block">Продолжить к оплате</button>
+                  <p class="notice">Нажав «Продолжить к оплате», вы перейдёте к безопасному вводу данных карты.</p>
+                </div>
+              </form>
+              <aside class="panel">
+                <h2>Ваш заказ</h2>
+                <p class="notice" style="margin-top: 0">
+                  Состав и сумма будут продублированы на шаге оплаты. Сейчас главное — корректные контакты.
+                </p>
+                <div class="order-total" style="border: none; padding-top: 0; margin-top: 8px">
+                  <span>Сумма корзины</span>
+                  <span id="ck-total">—</span>
+                </div>
+                <a class="btn btn--ghost btn--block" href="cart.html" style="margin-top: 16px">Назад в корзину</a>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap">© <span id="y"></span> theclockspot</div>
+      </footer>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout-guard.js"></script>
+    <script src="js/checkout-flow.js"></script>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+      const t = document.getElementById("ck-total");
+      if (t && window.cartApi) {
+        const n = window.cartApi.total();
+        t.textContent = new Intl.NumberFormat("ru-RU", {
+          style: "currency",
+          currency: "RUB",
+          maximumFractionDigits: 0,
+        }).format(n);
+      }
+    </script>
+  </body>
+</html>

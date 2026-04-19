@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Каталог — theclockspot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page-layout">
+      <header class="site-header">
+        <div class="wrap site-header__inner">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"></span>
+            theclockspot
+          </a>
+          <nav class="nav" aria-label="Основное меню">
+            <a href="about.html">О нас</a>
+            <a href="catalog.html" aria-current="page">Каталог</a>
+            <a href="#sale">Акции</a>
+          </nav>
+          <div class="header-actions">
+            <a class="btn-phone" href="tel:+79967529028">+7 (996) 752-90-28</a>
+            <a class="cart-link" href="cart.html" aria-label="Корзина">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M6 7h15l-1.5 9h-13L6 7zm0 0L5 3H2M9 20a1 1 0 102 0 1 1 0 00-2 0zm8 0a1 1 0 102 0 1 1 0 00-2 0z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="cart-link__badge" data-cart-badge></span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="page-hero">
+          <div class="wrap">
+            <h1 id="sale">Каталог LogicClock</h1>
+            <p>Настольные 24‑часовые часы с цифровой индикацией — спокойный акцент для стола, полки или тумбы.</p>
+          </div>
+        </div>
+
+        <section class="catalog-section" style="padding-top: 0">
+          <div class="wrap">
+            <div class="panel" style="margin-bottom: 28px; background: rgba(17, 17, 17, 0.6)">
+              <h2 style="margin: 0 0 8px; font-size: 1.1rem; letter-spacing: normal; text-transform: none">
+                Акция недели
+              </h2>
+              <p style="margin: 0; color: var(--muted); max-width: 62ch">
+                До конца месяца — скидка 10% на модель LogicClock Line. Условия акции действуют при оформлении
+                заказа на сайте.
+              </p>
+            </div>
+            <div class="catalog-grid" id="catalog-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap">© <span id="y"></span> theclockspot</div>
+      </footer>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+      const grid = document.getElementById("catalog-grid");
+      function escapeHtml(s) {
+        const d = document.createElement("div");
+        d.textContent = s;
+        return d.innerHTML;
+      }
+      function escapeAttr(s) {
+        return String(s).replace(/"/g, "&quot;");
+      }
+      function formatRub(n) {
+        return new Intl.NumberFormat("ru-RU", {
+          style: "currency",
+          currency: "RUB",
+          maximumFractionDigits: 0,
+        }).format(n);
+      }
+      if (grid && window.PRODUCTS) {
+        grid.innerHTML = window.PRODUCTS.map(
+          (p) => `
+        <article class="card">
+          <div class="card__img"><img src="${p.image}" alt="" loading="lazy" width="400" height="400" /></div>
+          <div class="card__body">
+            <h3 class="card__title">${escapeHtml(p.name)}</h3>
+            <p class="card__meta">${escapeHtml(p.short)}</p>
+            <div class="card__price">${formatRub(p.price)}</div>
+            <button type="button" class="btn btn--block" data-add-to-cart="${escapeAttr(p.id)}">В корзину</button>
+          </div>
+        </article>`
+        ).join("");
+      }
+    </script>
+    <script src="js/catalog-page.js"></script>
+  </body>
+</html>
